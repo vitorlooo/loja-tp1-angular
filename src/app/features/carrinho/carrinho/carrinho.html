@@ -1,0 +1,46 @@
+<section class="carrinho">
+    <h2>Seu Carrinho</h2>
+
+    @if (produtos().length === 0) {
+    <p>Seu carrinho está vazio.</p>
+    <button type="button" class="btn primary" (click)="continuarComprando()">
+        Continuar comprando
+    </button>
+    } @else {
+    <div class="lista">
+        @for (item of produtos(); track item.produto.id) {
+        <div class="item">
+            <img class="thumb" [src]="item.produto.imageUrl" [alt]="item.produto.nome" />
+            <div class="info">
+                <h3>{{ item.produto.nome }}</h3>
+                <p class="preco">R$ {{ item.produto.preco.toFixed(2) }}</p>
+                <div class="qtd">
+                    <label>Qtd</label>
+                    <input type="number" min="1" [value]="item.quantidade"
+                        (input)="atualizar(item.produto.id, $event)" />
+                </div>
+                <div class="acoes">
+                    <button type="button" class="btn ghost" (click)="remover(item.produto.id)">
+                        Remover
+                    </button>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+
+    <div class="resumo">
+        <p>
+            Total: <strong>R$ {{ total().toFixed(2) }}</strong>
+        </p>
+        <div class="botoes">
+            <button type="button" class="btn ghost" (click)="limpar()">
+                Limpar Carrinho
+            </button>
+            <button type="button" class="btn primary" (click)="checkout()">
+                Finalizar Compra
+            </button>
+        </div>
+    </div>
+    }
+</section>

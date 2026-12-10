@@ -1,0 +1,26 @@
+<section class="catalogo">
+    <header class="barradetarefas">
+        <h2>Catálogo</h2>
+        <div class="acoes-header">
+            <button type="button" class="btn sopromo" [class.ativo]="apenasPromo()" (click)="alternarPromo()">
+                {{ apenasPromo() ? 'Mostrar todos' : 'Somente promoções' }}
+            </button>
+
+            <button type="button" class="btn primary" (click)="onAddProduct('/produtos/novo')">
+                + Novo Produto
+            </button>
+        </div>
+    </header>
+
+    @if (carregando()) {
+    <p>Carregando produtos...</p>
+    } @else if (produtoExibidos().length === 0) {
+    <p class="vazio">Nenhum produto encontrado para o filtro atual.</p>
+    } @else {
+    <div class="grid">
+        @for (prod of produtoExibidos(); track prod.id) {
+        <app-card-produto [produto]="prod" (view)="onViewProduct($event)"></app-card-produto>
+        }
+    </div>
+    }
+</section>

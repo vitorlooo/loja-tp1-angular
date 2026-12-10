@@ -1,0 +1,45 @@
+import { Component, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { CarrinhoService } from '../services/carrinho.service';
+
+@Component({
+  selector: 'app-carrinho',
+  imports: [CommonModule],
+  templateUrl: './carrinho.html',
+  styleUrls: ['./carrinho.css'],
+})
+export class Carrinho {
+  private carrinho = inject(CarrinhoService);
+  private router = inject(Router);
+
+  produtos = this.carrinho.itens;
+  total = this.carrinho.valorTotal;
+  qtdProd = this.carrinho.qtdItens;
+
+  remover(id: number) {
+    this.carrinho.remover(id);
+  }
+
+  atualizar(id: number, event: Event) {
+    const input = event.target as HTMLInputElement;
+    const qtd = Number(input.value);
+    if (!isNaN(qtd)) {
+      this.carrinho.atualizarQtd(id, qtd);
+    }
+  }
+
+  limpar() {
+    this.carrinho.limpar();
+  }
+
+  checkout() {
+    alert(`Simulando checkout. Total: R$ ${this.total().toFixed(2)}`);
+    this.limpar();
+    this.router.navigate(['/produtos']);
+  }
+
+  continuarComprando() {
+    this.router.navigate(['/produtos']);
+  }
+}

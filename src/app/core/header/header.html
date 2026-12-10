@@ -1,0 +1,15 @@
+<header class="header">
+    <img src="images/logoifsp.png" routerLink="/" alt="Logo do IFSP" />
+    <h1>{{ titulo() }}</h1>
+    <nav>
+        <a routerLink="/">Home</a> |
+        <a routerLink="/produtos">Produtos</a> |
+        <a routerLink="/sobre">Sobre</a>
+        <a class="cart-wrapper" routerLink="/carrinho" aria-label="Carrinho">
+            <span class="cart-icon">🛒</span>
+            @if (qtdCarrinho() > 0) {
+            <span class="badge">{{ qtdCarrinho() }}</span>
+            }
+        </a>
+    </nav>
+</header>

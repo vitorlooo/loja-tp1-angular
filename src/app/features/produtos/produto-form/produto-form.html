@@ -1,0 +1,74 @@
+<section class="form-container">
+    <h2>Novo Produto</h2>
+
+    <form #formulario="ngForm" (ngSubmit)="onSubmit(formulario)" novalidate>
+        <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" [(ngModel)]="novoProduto.nome" required minlength="3" />
+            <small class="erro"
+                [hidden]="!(formulario.controls['nome']?.dirty && formulario.controls['nome']?.invalid)">
+                Nome é obrigatório e deve ter ao menos 3 caracteres.
+            </small>
+        </div>
+
+        <div class="campo">
+            <label for="preco">Preço</label>
+            <input type="number" id="preco" name="preco" [(ngModel)]="novoProduto.preco" required min="1" />
+            @if (formulario.submitted && formulario.controls['preco']?.invalid) {
+            <small class="erro">Informe um preço válido.</small>
+            }
+        </div>
+
+        <div class="campo">
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" name="descricao" [(ngModel)]="novoProduto.descricao" required></textarea>
+        </div>
+
+        <div class="campo">
+            <label for="categoria">Categoria</label>
+            <select id="categoria" name="categoria" [(ngModel)]="categoriaSelecionada" required>
+                <option value="">Selecione...</option>
+                @for (cat of categorias(); track cat) {
+                <option [value]="cat">{{ cat }}</option>
+                }
+            </select>
+            @if (formulario.submitted && formulario.controls['categoria']?.invalid) {
+            <small class="erro">Selecione uma categoria.</small>
+            }
+        </div>
+
+        @if (mostrarNovaCategoria()) {
+        <div class="campo">
+            <label for="novaCategoria">Nova categoria</label>
+            <input type="text" id="novaCategoria" name="novaCategoria" [(ngModel)]="novaCategoria" required
+                placeholder="Digite a nova categoria" />
+            @if (formulario.submitted && novaCategoria().trim().length === 0) {
+            <small class="erro">Digite a nova categoria.</small>
+            }
+        </div>
+        }
+
+        <div class="campo">
+            <label for="imageUrl">Imagem (URL)</label>
+            <input type="text" id="imageUrl" name="imageUrl" [(ngModel)]="novoProduto.imageUrl" />
+        </div>
+
+        <div class="campo check">
+            <label>
+                <input type="checkbox" name="promo" [(ngModel)]="novoProduto.promo" />
+                Em promoção
+            </label>
+        </div>
+
+        <div class="botoesform">
+            <button type="submit" [disabled]="enviando()">Salvar Produto</button>
+            <button type="button" class="botaocancelar" (click)="onReturnToList()">
+                Cancelar
+            </button>
+        </div>
+
+        @if (mensagem()) {
+        <p class="mensagem">{{ mensagem() }}</p>
+        }
+    </form>
+</section>

@@ -1,0 +1,31 @@
+<section class="detalhe">
+    @if (carregando()) {
+    <p>Carregando produto...</p>
+    } @else {
+    @if (!produto()) {
+    <p>Produto não encontrado.</p>
+    <button type="button" class="btn ghost" (click)="voltar()">Voltar</button>
+    } @else {
+    <article class="detalhe-card">
+        <img class="thumb" [src]="produto()!.imageUrl" [alt]="produto()!.nome" />
+        <div class="infos">
+            <h2>{{ produto()!.nome }}</h2>
+            <p class="descricao">{{ produto()!.descricao }}</p>
+            @if (produto()!.promo) {
+            <span class="preco">
+                {{ (produto()!.preco | desconto: 10) | currency: 'BRL' : 'symbol' : '1.2-2' }}
+            </span>
+            } @else {
+            <span class="preco">
+                {{ produto()!.preco | currency: 'BRL' : 'symbol' : '1.2-2' }}
+            </span>
+            }
+
+            <div class="acoes">
+                <button type="button" class="btn ghost" (click)="voltar()">Voltar</button>
+            </div>
+        </div>
+    </article>
+    }
+    }
+</section>
